@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --accent: #0f4c81;
+  --accent-hover: #0b3a63;
+  --accent-soft: #eef5fb;
+  --accent-ink: #0f4c81;
+  --status-ok-bg: #ecfdf5;
+  --status-ok-ink: #047857;
+  --status-warn-bg: #fffbeb;
+  --status-warn-ink: #b45309;
+  --status-danger-bg: #fef2f2;
+  --status-danger-ink: #b91c1c;
+  --code-bg: #f1f5f9;
+  --code-ink: #0f172a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --bg: #0b0f14;
+  --surface: #121821;
+  --surface-subtle: #18202c;
+  --border: #243042;
+  --border-strong: #334155;
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-ink: #7dd3fc;
+  --status-ok-bg: rgba(16, 185, 129, 0.14);
+  --status-ok-ink: #6ee7b7;
+  --status-warn-bg: rgba(245, 158, 11, 0.14);
+  --status-warn-ink: #fcd34d;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-ink: #fca5a5;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-press {
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive {
+    transition: border-color 160ms ease, transform 180ms var(--ease-out);
+  }
+  .card-interactive:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-press,
+  .card-interactive {
+    transition: opacity 160ms ease !important;
+    transform: none !important;
+  }
+}

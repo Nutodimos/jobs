@@ -1,0 +1,39 @@
+# Somidotun Aina: Technical Portfolio & Proof-of-Work Index
+
+> Computer Engineering graduate and former Information Security Officer (Greenwich Merchant Bank, Sophos Certified Engineer). Focused on SaaS Implementation & L2 Technical Support, API & Security Documentation (Docs-as-Code), and GRC / Security Assurance.
+
+## Portfolio Routes
+
+- [Overview](/): Experience timeline, education, certification, and track entry points.
+- [SaaS Implementation & L2 Support](/implementation): Five written ticket triage and escalation case studies, HTTP error troubleshooting guide, and a 5-step client onboarding kickoff checklist.
+- [API & Security Documentation](/docs): Docs-as-Code reference for the anonymized CeVo Multi-Tenant Voting & RBAC REST API with a 5-minute quickstart, 3 core OpenAPI 3.1 endpoints, and error codes guide.
+- [GRC & Security Assurance](/grc): One-page security assurance pack with six SaaS risks (ISO/IEC 27001:2022 & NIST CSF 2.0), eight core SIG Lite vendor security answers, and downloadable CSV artifacts.
+
+## Native Documentation Artifacts
+
+- [OpenAPI 3.1.0 Specification (YAML)](/artifacts/cevo-openapi-3.1.yaml): Machine-readable OpenAPI 3.1.0 contract for the 3 core CeVo endpoints.
+- [llms.txt](/llms.txt): Plain-text Markdown index of portfolio routes and API contracts.
+
+## CeVo Multi-Tenant Voting & RBAC REST API (OpenAPI 3.1.0)
+
+Base URL: `https://api.cevo-platform.example`
+Authentication: OAuth 2.0 Client Credentials returning a tenant-pinned RS256 Bearer JWT (`expires_in: 900`).
+Tenant Isolation: Tenant-scoped requests enforce parity between the JWT `tid` claim, the `X-Tenant-ID` header, and the `{tenantId}` path parameter.
+
+### Core Endpoints
+
+- `POST /v1/auth/token`: Exchange `client_credentials` for a tenant-scoped RS256 bearer token with least-privilege scopes.
+- `POST /v1/tenants/{tenantId}/elections`: Create an election with UTC voting windows and `blinded_receipt` anonymity mode (requires `elections:write`).
+- `POST /v1/tenants/{tenantId}/ballots`: Cast an atomic vote using a required UUIDv4 `Idempotency-Key` header and blinded `voter_token_hash` to return a SHA-256 receipt (requires `ballots:cast`).
+
+### Error & Retry Contract
+
+- `401 Unauthorized`: Refresh token at `POST /v1/auth/token`; verify NTP clock sync and preserve any pending `Idempotency-Key`.
+- `403 Forbidden`: Align `tenantId` across URL, `X-Tenant-ID`, and JWT `tid`; request only required least-privilege scopes.
+- `409 Conflict`: Terminal conflict (`DUPLICATE_BALLOT` or `IDEMPOTENCY_PAYLOAD_MISMATCH`); never loop-retry.
+- `429 Rate Limited`: Cache tokens until `expires_in - 60s`, respect the `Retry-After` header, and back off with jitter.
+
+## Contact
+
+- Email: somidotunaina@gmail.com
+- Location: Lagos, Nigeria (WAT / UTC+1, full EMEA overlap)
