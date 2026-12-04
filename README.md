@@ -2,7 +2,7 @@
 
 Workspace containing:
 
-1. **`portfolio/`**: Static Next.js personal portfolio (`somidotun-portfolio.netlify.app`) with dedicated routes for Implementation & L2 Support (`/implementation`), API & Security Documentation (`/docs`, `/llms.txt`), and GRC & Security Assurance (`/grc`).
+1. **`portfolio/`**: Static Next.js personal portfolio (`somidotun-aina.vercel.app`) with dedicated routes for Implementation & L2 Support (`/implementation`), API & Security Documentation (`/docs`, `/llms.txt`), and GRC & Security Assurance (`/grc`).
 2. **`engine/`** *(Phase 2)*: Local-first Next.js + Neon Postgres job search workflow engine.
 
 ## Deploying `portfolio/` on Netlify

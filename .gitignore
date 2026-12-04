@@ -21,6 +21,7 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+*.tsbuildinfo
 npm-debug.log*
 .vercel/
 .netlify/
