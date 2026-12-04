@@ -1,3 +1,6 @@
+# Separate git repo for engine (Nutodimos/seeker)
+engine/
+
 # Dependencies
 node_modules/
 .pnp

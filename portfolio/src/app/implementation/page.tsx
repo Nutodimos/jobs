@@ -283,52 +283,41 @@ export default function ImplementationPage() {
         </ol>
       </section>
 
-      {/* 4. 3-Minute Loom Walkthrough Card */}
-      <section aria-labelledby="walkthrough-heading">
-        <div className="surface-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <span
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-md"
-              style={{ backgroundColor: "var(--accent-soft)", color: "var(--accent-ink)" }}
-            >
-              <PlayCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span className="tabular-nums">{LOOM_WALKTHROUGH.duration} walkthrough</span>
-            </span>
+      {/* 4. 3-Minute Loom Walkthrough Card (renders automatically once LOOM_WALKTHROUGH.embedUrl is set) */}
+      {LOOM_WALKTHROUGH.embedUrl && (
+        <section aria-labelledby="walkthrough-heading">
+          <div className="surface-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-md"
+                style={{ backgroundColor: "var(--accent-soft)", color: "var(--accent-ink)" }}
+              >
+                <PlayCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span className="tabular-nums">{LOOM_WALKTHROUGH.duration} walkthrough</span>
+              </span>
 
-            <h2 id="walkthrough-heading" className="text-xl font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-              {LOOM_WALKTHROUGH.title}
-            </h2>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>{LOOM_WALKTHROUGH.summary}</p>
+              <h2 id="walkthrough-heading" className="text-xl font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
+                {LOOM_WALKTHROUGH.title}
+              </h2>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>{LOOM_WALKTHROUGH.summary}</p>
 
-            <ul className="space-y-1.5 pt-1">
-              {LOOM_WALKTHROUGH.chapters.map((chapter) => (
-                <li key={chapter} className="text-xs font-mono tabular-nums" style={{ color: "var(--ink-muted)" }}>
-                  {chapter}
-                </li>
-              ))}
-            </ul>
-          </div>
+              <ul className="space-y-1.5 pt-1">
+                {LOOM_WALKTHROUGH.chapters.map((chapter) => (
+                  <li key={chapter} className="text-xs font-mono tabular-nums" style={{ color: "var(--ink-muted)" }}>
+                    {chapter}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="lg:col-span-5">
-            {LOOM_WALKTHROUGH.embedUrl ? (
+            <div className="lg:col-span-5">
               <div className="aspect-video w-full rounded-lg overflow-hidden border" style={{ borderColor: "var(--border)" }}>
                 <iframe src={LOOM_WALKTHROUGH.embedUrl} title={LOOM_WALKTHROUGH.title} className="w-full h-full" allowFullScreen />
               </div>
-            ) : (
-              <div
-                className="aspect-video w-full rounded-lg border border-dashed flex flex-col items-center justify-center p-6 text-center gap-2"
-                style={{ backgroundColor: "var(--surface-subtle)", borderColor: "var(--border-strong)" }}
-              >
-                <PlayCircle className="w-8 h-8" strokeWidth={1.5} style={{ color: "var(--accent-ink)" }} />
-                <p className="text-sm font-medium" style={{ color: "var(--ink)" }}>Help Scout sandbox recording slot</p>
-                <p className="text-xs max-w-xs" style={{ color: "var(--ink-muted)" }}>
-                  Ready for the 3-minute Loom embed URL once recorded.
-                </p>
-              </div>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
