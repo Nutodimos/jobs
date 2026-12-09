@@ -33,8 +33,8 @@ export const PROFILE = {
 export const TIMELINE: TimelineEntry[] = [
   {
     id: "independent-systems",
-    role: "Technical Implementation & Systems Lead",
-    organization: "Independent Systems & Security Projects (Orvilyn)",
+    role: "Founder / Builder",
+    organization: "Orvilyn (Independent Products)",
     period: "Nov 2025 – Present",
     location: "Remote · Lagos",
     category: "Systems Delivery",
